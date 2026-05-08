@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;700&display=swap');
+
+/* @tailwind directives — ignored by IDE linter but processed by PostCSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cinematic-red: #ff4422;
+  --glow-uv: #aa00ff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; /* Disable default scroll bar */
+  width: 100vw;
+  height: 100vh;
+}
+
+h1, h2, .font-cinematic {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* ─── FILM GRAIN OVERLAY ────────────────────────────────────── */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ─── CINEMATIC LETTERBOX ─────────────────────────────────── */
+.letterbox-top, .letterbox-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 8vh;
+  background: #000;
+  z-index: 1000;
+}
+.letterbox-top { top: 0; }
+.letterbox-bottom { bottom: 0; }
+
+/* ─── COMIC PANELS (ACT II) ────────────────────────────────── */
+.comic-wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  gap: 1rem;
+  padding: 10vh 5vw;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.panel {
+  flex: 1;
+  background: rgba(0,0,0,0.8);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  transform: translateY(50px);
+  /* Comic slant */
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.panel.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── UV GLOW TEXT (ACT III) ───────────────────────────────── */
+.uv-glow {
+  color: var(--glow-uv);
+  text-shadow: 0 0 10px var(--glow-uv), 0 0 20px var(--glow-uv);
+  font-weight: 900;
+  animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 22%, 24%, 55% { opacity: 0.4; }
+}
+
+/* ─── ACT OVERLAYS ─────────────────────────────────────────── */
+.act-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.character-asset {
+  position: absolute;
+  max-width: 50vw;
+  max-height: 60vh;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.8));
+}
+
+/* ─── RED FLASH & SHAKE ────────────────────────────────────── */
+.red-flash {
+  position: fixed;
+  inset: 0;
+  background: #ff0000;
+  z-index: 1001;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes shake {
+  0% { transform: translate(0,0); }
+  10% { transform: translate(-5px,-5px); }
+  20% { transform: translate(5px,5px); }
+  30% { transform: translate(-5px,5px); }
+  40% { transform: translate(5px,-5px); }
+  50% { transform: translate(-5px,0); }
+  100% { transform: translate(0,0); }
+}
+.screen-shake {
+  animation: shake 0.2s infinite;
+}
