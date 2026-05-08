@@ -19,7 +19,7 @@ export default function ActThree({ onButtonClick }) {
       {/* SCIENTIST Model */}
       <group position={[0, 0, -1]}>
         <Model
-          url="/assets/scientist.glb"
+          url="/assets/character.glb"
           scale={2.0}
           onError={(e) => console.error("Act 3 Scientist Load Error:", e)}
           fallback={

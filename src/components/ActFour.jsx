@@ -31,7 +31,7 @@ export default function ActFour({ onPhoneClick }) {
       {/* FAMILY Model (Father + Daughter) */}
       <group position={[0, 0, 0]}>
         <Model
-          url="/assets/family.glb"
+          url="/assets/character.glb"
           scale={2.1}
           onError={(e) => console.error("Act 4 Family Load Error:", e)}
           fallback={
@@ -50,17 +50,10 @@ export default function ActFour({ onPhoneClick }) {
         onPointerOver={() => { if(!S.phoneClicked) document.body.style.cursor = 'pointer' }}
         onPointerOut={() => { document.body.style.cursor = 'default' }}
       >
-        <Model
-          url="/assets/phone.glb"
-          scale={0.5}
-          onError={(e) => console.error("Act 4 Phone Load Error:", e)}
-          fallback={
-            <mesh>
-              <boxGeometry args={[0.3, 0.05, 0.5]} />
-              <meshStandardMaterial color="#000" metalness={0.8} roughness={0.2} emissive={S.phoneClicked ? "#000" : "#00ff44"} emissiveIntensity={1.5} />
-            </mesh>
-          }
-        />
+        <mesh>
+          <boxGeometry args={[0.3, 0.05, 0.5]} />
+          <meshStandardMaterial color="#000" metalness={0.8} roughness={0.2} emissive={S.phoneClicked ? "#000" : "#00ff44"} emissiveIntensity={1.5} />
+        </mesh>
         <pointLight intensity={S.phoneClicked ? 0 : 2} color="#00ff44" distance={5} />
       </group>
 

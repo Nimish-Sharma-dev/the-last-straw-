@@ -18,7 +18,7 @@ export default function ActTwo({ onButtonClick }) {
       {/* COMMANDER Model */}
       <group position={[0, 0, -2]}>
         <Model
-          url="/assets/commander.glb"
+          url="/assets/character.glb"
           scale={2.2}
           onError={(e) => console.error("Act 2 Commander Load Error:", e)}
           fallback={
